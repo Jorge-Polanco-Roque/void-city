@@ -1,0 +1,1121 @@
+[gd_scene format=3 uid="uid://dmbhsf8atov2q"]
+
+[ext_resource type="Script" uid="uid://b8qkiwht3282q" path="res://scripts/player/player_controller.gd" id="1"]
+[ext_resource type="Script" uid="uid://b22j7vwo3bluy" path="res://scripts/npc/npc.gd" id="2"]
+[ext_resource type="Texture2D" uid="uid://s1ae1lojps55" path="res://art/player_placeholder.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://mukio0nfu84i" path="res://art/npc_placeholder.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://1pqqbvs78dsf" path="res://art/grass.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://b7tj3sd8bo53j" path="res://art/tree.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://d00wfhqmui8nu" path="res://art/house.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://dmr75ijsnmjhv" path="res://art/path.png" id="8"]
+[ext_resource type="Script" uid="uid://bc5qqjtklfipm" path="res://scripts/dialogue_ui.gd" id="9"]
+[ext_resource type="Texture2D" uid="uid://nmulbx4t04hb" path="res://art/portal.png" id="10"]
+[ext_resource type="Texture2D" uid="uid://n6qwl36s4k3b" path="res://art/crystal.png" id="11"]
+[ext_resource type="Texture2D" uid="uid://b1sm724gpa31q" path="res://art/puddle.png" id="12"]
+[ext_resource type="Texture2D" uid="uid://b3tdhn04uiwog" path="res://art/neon_sign.png" id="13"]
+[ext_resource type="Texture2D" uid="uid://dku0k3uf5yieq" path="res://art/holopost.png" id="14"]
+[ext_resource type="Texture2D" uid="uid://pwoqckkm5v2b" path="res://art/satoshi.png" id="15"]
+[ext_resource type="Script" uid="uid://b8wmoosfbb1jk" path="res://scripts/battle/battle_manager.gd" id="16"]
+[ext_resource type="Texture2D" uid="uid://ct43ug5k7b7nf" path="res://art/player_battle.png" id="17"]
+[ext_resource type="Texture2D" uid="uid://e2eme8av4c50" path="res://art/satoshi_battle.png" id="18"]
+[ext_resource type="Script" uid="uid://dffntukrntygb" path="res://scripts/pause_menu.gd" id="19"]
+[ext_resource type="Script" path="res://scripts/theme_applicator.gd" id="20"]
+[ext_resource type="Texture2D" path="res://art/player_walk.png" id="21"]
+[ext_resource type="Texture2D" path="res://art/npc_walk.png" id="22"]
+[ext_resource type="Texture2D" path="res://art/satoshi_walk.png" id="23"]
+[ext_resource type="Script" path="res://scripts/animated_character.gd" id="24"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="25"]
+[ext_resource type="Script" path="res://scripts/portal_fx.gd" id="26"]
+[ext_resource type="Script" path="res://scripts/crystal_fx.gd" id="27"]
+[ext_resource type="Script" path="res://scripts/terminal.gd" id="28"]
+[ext_resource type="Script" path="res://scripts/npc/philosopher.gd" id="29"]
+[ext_resource type="Texture2D" path="res://art/philosopher_walk.png" id="30"]
+[ext_resource type="Script" path="res://scripts/chat_ui.gd" id="31"]
+
+[sub_resource type="RectangleShape2D" id="bldg_col_large"]
+size = Vector2(110, 130)
+
+[sub_resource type="RectangleShape2D" id="bldg_col_med"]
+size = Vector2(90, 110)
+
+[sub_resource type="RectangleShape2D" id="tree_col"]
+
+[sub_resource type="RectangleShape2D" id="crystal_col"]
+size = Vector2(16, 30)
+
+[sub_resource type="RectangleShape2D" id="col_player"]
+size = Vector2(28, 28)
+
+[sub_resource type="CircleShape2D" id="interact_shape"]
+radius = 50.0
+
+[sub_resource type="RectangleShape2D" id="col_npc"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="col_npc2"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="col_npc3"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="col_npc4"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="col_npc5"]
+size = Vector2(28, 28)
+
+[sub_resource type="RectangleShape2D" id="col_npc_satoshi"]
+size = Vector2(28, 28)
+
+[sub_resource type="StyleBoxFlat" id="dialogue_style"]
+bg_color = Color(0.04, 0.02, 0.08, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7, 0, 1, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="battle_panel_style"]
+bg_color = Color(0.02, 0.02, 0.06, 0.97)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.8, 0, 0.7)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="hp_bar_bg"]
+bg_color = Color(0.1, 0.1, 0.15, 1)
+
+[sub_resource type="StyleBoxFlat" id="hp_bar_fill"]
+bg_color = Color(0.2, 0.9, 0.3, 1)
+
+[sub_resource type="StyleBoxFlat" id="msg_box_style"]
+bg_color = Color(0.03, 0.02, 0.07, 0.9)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5, 0.3, 0.8, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="battle_moves_style"]
+bg_color = Color(0.05, 0.03, 0.1, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.8, 1, 0.5)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="pause_panel_style"]
+bg_color = Color(0.03, 0.02, 0.06, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0.8, 1, 0.5)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[node name="Village" type="Node2D" unique_id=1806575744]
+
+[node name="ThemeFilter" type="CanvasModulate" parent="."]
+script = ExtResource("20")
+
+[node name="Ground" type="Sprite2D" parent="." unique_id=2121471976]
+texture_repeat = 2
+position = Vector2(600, 500)
+scale = Vector2(160, 120)
+texture = ExtResource("5")
+
+[node name="StreetH1" type="Sprite2D" parent="." unique_id=14792401]
+texture_repeat = 2
+position = Vector2(600, 500)
+scale = Vector2(80, 2)
+texture = ExtResource("8")
+
+[node name="StreetV1" type="Sprite2D" parent="." unique_id=2086210015]
+texture_repeat = 2
+position = Vector2(600, 400)
+scale = Vector2(2, 40)
+texture = ExtResource("8")
+
+[node name="StreetH2" type="Sprite2D" parent="." unique_id=119989414]
+texture_repeat = 2
+position = Vector2(600, 250)
+scale = Vector2(60, 2)
+texture = ExtResource("8")
+
+[node name="StreetV2" type="Sprite2D" parent="." unique_id=315209350]
+texture_repeat = 2
+position = Vector2(300, 500)
+scale = Vector2(2, 30)
+texture = ExtResource("8")
+
+[node name="StreetV3" type="Sprite2D" parent="." unique_id=213219611]
+texture_repeat = 2
+position = Vector2(900, 500)
+scale = Vector2(2, 30)
+texture = ExtResource("8")
+
+[node name="StreetH3" type="Sprite2D" parent="." unique_id=1343265728]
+texture_repeat = 2
+position = Vector2(600, 750)
+scale = Vector2(50, 2)
+texture = ExtResource("8")
+
+[node name="Bldg_MegaCorp" type="StaticBody2D" parent="." unique_id=2145164062]
+position = Vector2(180, 160)
+
+[node name="Sprite" type="Sprite2D" parent="Bldg_MegaCorp" unique_id=632056709]
+scale = Vector2(4, 4)
+texture = ExtResource("7")
+
+[node name="Col" type="CollisionShape2D" parent="Bldg_MegaCorp" unique_id=1650690824]
+shape = SubResource("bldg_col_large")
+
+[node name="Sign1" type="Sprite2D" parent="." unique_id=1467199009]
+position = Vector2(180, 80)
+scale = Vector2(3, 3)
+texture = ExtResource("13")
+
+[node name="Bldg_DataVault" type="StaticBody2D" parent="." unique_id=1786359763]
+position = Vector2(500, 130)
+
+[node name="Sprite" type="Sprite2D" parent="Bldg_DataVault" unique_id=1359095872]
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("7")
+
+[node name="Col" type="CollisionShape2D" parent="Bldg_DataVault" unique_id=1288325647]
+shape = SubResource("bldg_col_med")
+
+[node name="Bldg_NeonBar" type="StaticBody2D" parent="." unique_id=82065847]
+position = Vector2(800, 170)
+
+[node name="Sprite" type="Sprite2D" parent="Bldg_NeonBar" unique_id=1730696554]
+scale = Vector2(4, 4)
+texture = ExtResource("7")
+
+[node name="Col" type="CollisionShape2D" parent="Bldg_NeonBar" unique_id=891661832]
+shape = SubResource("bldg_col_large")
+
+[node name="Sign2" type="Sprite2D" parent="." unique_id=1680300472]
+position = Vector2(800, 90)
+scale = Vector2(3, 3)
+texture = ExtResource("13")
+
+[node name="Bldg_Clinic" type="StaticBody2D" parent="." unique_id=1225304698]
+position = Vector2(1050, 160)
+
+[node name="Sprite" type="Sprite2D" parent="Bldg_Clinic" unique_id=1304981269]
+scale = Vector2(3, 3)
+texture = ExtResource("7")
+
+[node name="Col" type="CollisionShape2D" parent="Bldg_Clinic" unique_id=545600906]
+shape = SubResource("bldg_col_med")
+
+[node name="Bldg_South1" type="StaticBody2D" parent="." unique_id=1456845944]
+position = Vector2(150, 650)
+
+[node name="Sprite" type="Sprite2D" parent="Bldg_South1" unique_id=497986903]
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("7")
+
+[node name="Col" type="CollisionShape2D" parent="Bldg_South1" unique_id=123199052]
+shape = SubResource("bldg_col_med")
+
+[node name="Bldg_South2" type="StaticBody2D" parent="." unique_id=15601727]
+position = Vector2(450, 680)
+
+[node name="Sprite" type="Sprite2D" parent="Bldg_South2" unique_id=339134264]
+scale = Vector2(3, 3)
+texture = ExtResource("7")
+
+[node name="Col" type="CollisionShape2D" parent="Bldg_South2" unique_id=772123860]
+shape = SubResource("bldg_col_med")
+
+[node name="Bldg_South3" type="StaticBody2D" parent="." unique_id=1360089767]
+position = Vector2(750, 660)
+
+[node name="Sprite" type="Sprite2D" parent="Bldg_South3" unique_id=1053069486]
+scale = Vector2(4, 4)
+texture = ExtResource("7")
+
+[node name="Col" type="CollisionShape2D" parent="Bldg_South3" unique_id=1613376289]
+shape = SubResource("bldg_col_large")
+
+[node name="Bldg_South4" type="StaticBody2D" parent="." unique_id=1981352439]
+position = Vector2(1050, 670)
+
+[node name="Sprite" type="Sprite2D" parent="Bldg_South4" unique_id=1418500093]
+scale = Vector2(3, 3)
+texture = ExtResource("7")
+
+[node name="Col" type="CollisionShape2D" parent="Bldg_South4" unique_id=871856305]
+shape = SubResource("bldg_col_med")
+
+[node name="Tentacle1" type="StaticBody2D" parent="." unique_id=725489346]
+position = Vector2(50, 350)
+
+[node name="Sprite" type="Sprite2D" parent="Tentacle1" unique_id=317112327]
+scale = Vector2(3, 3)
+texture = ExtResource("6")
+
+[node name="Col" type="CollisionShape2D" parent="Tentacle1" unique_id=1005274161]
+position = Vector2(0, 30)
+shape = SubResource("tree_col")
+
+[node name="Tentacle2" type="StaticBody2D" parent="." unique_id=1246991764]
+position = Vector2(1150, 300)
+
+[node name="Sprite" type="Sprite2D" parent="Tentacle2" unique_id=643480244]
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("6")
+
+[node name="Col" type="CollisionShape2D" parent="Tentacle2" unique_id=434631393]
+position = Vector2(0, 30)
+shape = SubResource("tree_col")
+
+[node name="Tentacle3" type="StaticBody2D" parent="." unique_id=1916177033]
+position = Vector2(350, 850)
+
+[node name="Sprite" type="Sprite2D" parent="Tentacle3" unique_id=1193058084]
+scale = Vector2(3, 3)
+texture = ExtResource("6")
+
+[node name="Col" type="CollisionShape2D" parent="Tentacle3" unique_id=266236174]
+position = Vector2(0, 30)
+shape = SubResource("tree_col")
+
+[node name="Tentacle4" type="StaticBody2D" parent="." unique_id=496979404]
+position = Vector2(850, 870)
+
+[node name="Sprite" type="Sprite2D" parent="Tentacle4" unique_id=2093105905]
+scale = Vector2(2.8, 2.8)
+texture = ExtResource("6")
+
+[node name="Col" type="CollisionShape2D" parent="Tentacle4" unique_id=702078892]
+position = Vector2(0, 30)
+shape = SubResource("tree_col")
+
+[node name="Tentacle5" type="StaticBody2D" parent="." unique_id=2025133754]
+position = Vector2(1100, 550)
+
+[node name="Sprite" type="Sprite2D" parent="Tentacle5" unique_id=1699783845]
+scale = Vector2(3.2, 3.2)
+texture = ExtResource("6")
+
+[node name="Col" type="CollisionShape2D" parent="Tentacle5" unique_id=2080607390]
+position = Vector2(0, 30)
+shape = SubResource("tree_col")
+
+[node name="Tentacle6" type="StaticBody2D" parent="." unique_id=698628476]
+position = Vector2(70, 700)
+
+[node name="Sprite" type="Sprite2D" parent="Tentacle6" unique_id=1673703588]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("6")
+
+[node name="Col" type="CollisionShape2D" parent="Tentacle6" unique_id=771185699]
+position = Vector2(0, 30)
+shape = SubResource("tree_col")
+
+[node name="Tentacle7" type="StaticBody2D" parent="." unique_id=1089211176]
+position = Vector2(600, 50)
+
+[node name="Sprite" type="Sprite2D" parent="Tentacle7" unique_id=203674767]
+scale = Vector2(3, 3)
+texture = ExtResource("6")
+
+[node name="Col" type="CollisionShape2D" parent="Tentacle7" unique_id=799647376]
+position = Vector2(0, 30)
+shape = SubResource("tree_col")
+
+[node name="Tentacle8" type="StaticBody2D" parent="." unique_id=43063391]
+position = Vector2(250, 900)
+
+[node name="Sprite" type="Sprite2D" parent="Tentacle8" unique_id=385833588]
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("6")
+
+[node name="Col" type="CollisionShape2D" parent="Tentacle8" unique_id=1189795648]
+position = Vector2(0, 30)
+shape = SubResource("tree_col")
+
+[node name="Crystal1" type="StaticBody2D" parent="." unique_id=844279905]
+position = Vector2(400, 400)
+
+[node name="Sprite" type="Sprite2D" parent="Crystal1" unique_id=1417857818]
+scale = Vector2(3, 3)
+texture = ExtResource("11")
+script = ExtResource("27")
+
+[node name="Col" type="CollisionShape2D" parent="Crystal1" unique_id=600879945]
+shape = SubResource("crystal_col")
+
+[node name="Crystal2" type="StaticBody2D" parent="." unique_id=794687982]
+position = Vector2(800, 450)
+
+[node name="Sprite" type="Sprite2D" parent="Crystal2" unique_id=1211804700]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("11")
+script = ExtResource("27")
+
+[node name="Col" type="CollisionShape2D" parent="Crystal2" unique_id=1143181060]
+shape = SubResource("crystal_col")
+
+[node name="Crystal3" type="StaticBody2D" parent="." unique_id=292449098]
+position = Vector2(950, 850)
+
+[node name="Sprite" type="Sprite2D" parent="Crystal3" unique_id=1377045947]
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("11")
+script = ExtResource("27")
+
+[node name="Col" type="CollisionShape2D" parent="Crystal3" unique_id=980894167]
+shape = SubResource("crystal_col")
+
+[node name="Crystal4" type="StaticBody2D" parent="." unique_id=957228578]
+position = Vector2(200, 500)
+
+[node name="Sprite" type="Sprite2D" parent="Crystal4" unique_id=726720581]
+scale = Vector2(2, 2)
+texture = ExtResource("11")
+script = ExtResource("27")
+
+[node name="Col" type="CollisionShape2D" parent="Crystal4" unique_id=1292218482]
+shape = SubResource("crystal_col")
+
+[node name="Portal1" type="Sprite2D" parent="." unique_id=2012438115]
+position = Vector2(1100, 800)
+scale = Vector2(5, 5)
+texture = ExtResource("10")
+script = ExtResource("26")
+base_scale = 5.0
+
+[node name="Portal2" type="Sprite2D" parent="." unique_id=1348385950]
+position = Vector2(100, 900)
+scale = Vector2(4, 4)
+texture = ExtResource("10")
+script = ExtResource("26")
+base_scale = 4.0
+
+[node name="Puddle1" type="Sprite2D" parent="." unique_id=98566041]
+position = Vector2(350, 520)
+scale = Vector2(4, 4)
+texture = ExtResource("12")
+
+[node name="Puddle2" type="Sprite2D" parent="." unique_id=1530616979]
+position = Vector2(700, 500)
+scale = Vector2(5, 5)
+texture = ExtResource("12")
+
+[node name="Puddle3" type="Sprite2D" parent="." unique_id=750616216]
+position = Vector2(500, 800)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("12")
+
+[node name="Puddle4" type="Sprite2D" parent="." unique_id=196904763]
+position = Vector2(1000, 400)
+scale = Vector2(4, 4)
+texture = ExtResource("12")
+
+[node name="Holo1" type="StaticBody2D" parent="."]
+position = Vector2(280, 250)
+
+[node name="S" type="Sprite2D" parent="Holo1"]
+scale = Vector2(3, 3)
+texture = ExtResource("14")
+
+[node name="C" type="CollisionShape2D" parent="Holo1"]
+shape = SubResource("tree_col")
+
+[node name="Holo2" type="StaticBody2D" parent="."]
+position = Vector2(700, 250)
+
+[node name="S" type="Sprite2D" parent="Holo2"]
+scale = Vector2(3, 3)
+texture = ExtResource("14")
+
+[node name="C" type="CollisionShape2D" parent="Holo2"]
+shape = SubResource("tree_col")
+
+[node name="Holo3" type="StaticBody2D" parent="."]
+position = Vector2(500, 750)
+
+[node name="S" type="Sprite2D" parent="Holo3"]
+scale = Vector2(3, 3)
+texture = ExtResource("14")
+
+[node name="C" type="CollisionShape2D" parent="Holo3"]
+shape = SubResource("tree_col")
+
+[node name="Holo4" type="StaticBody2D" parent="."]
+position = Vector2(900, 750)
+
+[node name="S" type="Sprite2D" parent="Holo4"]
+scale = Vector2(3, 3)
+texture = ExtResource("14")
+
+[node name="C" type="CollisionShape2D" parent="Holo4"]
+shape = SubResource("tree_col")
+
+[node name="Terminal1" type="StaticBody2D" parent="."]
+position = Vector2(300, 300)
+script = ExtResource("28")
+terminal_title = "MEGACORP BULLETIN"
+terminal_text = "[NOTICE 2089.08.15]\nAll employees must report any\nabnormal signal interference.\n\nDo NOT approach the portals.\nDo NOT speak to the entity.\n\nViolators will be terminated.\n— MegaCorp Security Division"
+
+[node name="Col" type="CollisionShape2D" parent="Terminal1"]
+shape = SubResource("tree_col")
+
+[node name="Terminal2" type="StaticBody2D" parent="."]
+position = Vector2(850, 500)
+script = ExtResource("28")
+terminal_title = "RUNNER LOG #47"
+terminal_text = "[ENCRYPTED LOG]\nRunner Kai — Missing Day 12.\nLast transmission:\n'The signal has a name.\nIt's not random noise.\nIt's trying to SPELL something.\nE... R...'\n\n[TRANSMISSION LOST]"
+
+[node name="Col" type="CollisionShape2D" parent="Terminal2"]
+shape = SubResource("tree_col")
+
+[node name="Terminal3" type="StaticBody2D" parent="."]
+position = Vector2(600, 700)
+script = ExtResource("28")
+terminal_title = "GRAFFITI"
+terminal_text = "Scratched into the wall:\n\n'The old gods have WiFi now'\n\n'EREBUS WAS HERE'\n\n'If you can read this,\nyou're already infected'"
+
+[node name="Col" type="CollisionShape2D" parent="Terminal3"]
+shape = SubResource("tree_col")
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=772209709]
+position = Vector2(600, 500)
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="Player" unique_id=743745032]
+scale = Vector2(2, 2)
+texture = ExtResource("21")
+hframes = 4
+texture_filter = 0
+script = ExtResource("24")
+
+[node name="Collision" type="CollisionShape2D" parent="Player" unique_id=918696228]
+shape = SubResource("col_player")
+
+[node name="InteractionArea" type="Area2D" parent="Player" unique_id=1643129752]
+
+[node name="InteractionShape" type="CollisionShape2D" parent="Player/InteractionArea" unique_id=1888309443]
+shape = SubResource("interact_shape")
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1407804394]
+zoom = Vector2(1.1, 1.1)
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
+
+[node name="NPC_Oracle" type="CharacterBody2D" parent="." unique_id=715135637]
+position = Vector2(350, 350)
+script = ExtResource("2")
+npc_name = "The Oracle"
+npc_id = "oracle"
+dialogue_lines = PackedStringArray("I see threads of fate, tangled in static...", "A riddle for you, Runner: I am the beginning of ETERNITY, the end of timE and spacE. I am the start of Every End. What letter am I?", "The first letter of the name you seek... it begins with what I describe.", "E. Remember it well. The entity's name starts here.")
+clue_text = "The first letter is E"
+wander_speed = 12.0
+wander_range = 50.0
+
+[node name="Sprite" type="Sprite2D" parent="NPC_Oracle" unique_id=222664027]
+scale = Vector2(2, 2)
+texture = ExtResource("22")
+hframes = 4
+texture_filter = 0
+script = ExtResource("24")
+
+[node name="Collision" type="CollisionShape2D" parent="NPC_Oracle" unique_id=927449982]
+shape = SubResource("col_npc")
+
+[node name="NameLabel" type="Label" parent="NPC_Oracle" unique_id=2105100830]
+offset_left = -40.0
+offset_top = -35.0
+offset_right = 40.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(0.8, 0, 1, 0.9)
+text = "The Oracle"
+horizontal_alignment = 1
+
+[node name="NPC_Fixer" type="CharacterBody2D" parent="." unique_id=803183441]
+position = Vector2(750, 350)
+script = ExtResource("2")
+npc_name = "Kira-7"
+npc_id = "kira"
+dialogue_lines = PackedStringArray("Psst. You're investigating the signal too, right?", "I intercepted a corp transmission. It said: 'The second glyph mirrors the river that flows backward.'", "Think about it. A river reversed... REVIR... what's the second letter of RIVER?", "It's an R. Second piece of the name. Don't tell anyone I told you.")
+clue_text = "The second letter is R"
+wander_speed = 25.0
+wander_range = 60.0
+
+[node name="Sprite" type="Sprite2D" parent="NPC_Fixer" unique_id=501855910]
+scale = Vector2(2, 2)
+texture = ExtResource("22")
+hframes = 4
+texture_filter = 0
+script = ExtResource("24")
+
+[node name="Collision" type="CollisionShape2D" parent="NPC_Fixer" unique_id=1843728944]
+shape = SubResource("col_npc2")
+
+[node name="NameLabel" type="Label" parent="NPC_Fixer" unique_id=806205101]
+offset_left = -50.0
+offset_top = -35.0
+offset_right = 50.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(0, 0.9, 0.9, 0.9)
+text = "Kira-7"
+horizontal_alignment = 1
+
+[node name="NPC_Prophet" type="CharacterBody2D" parent="." unique_id=960965767]
+position = Vector2(1050, 800)
+script = ExtResource("2")
+npc_name = "Prophet Null"
+npc_id = "prophet"
+dialogue_lines = PackedStringArray("THE VOID HAS A NAME. I have heard it whispered between dimensions.", "Riddle me this: I am the shadow of the SUN. Not darkness, but ECLIPSE. What is the middle letter of my master's title?", "EREBUS... no! I said too much. But the middle... the third letter of the ancient name...", "E again. The third fragment. It echoes twice in the name of the dark one.")
+clue_text = "The third letter is E"
+wander_speed = 8.0
+wander_range = 70.0
+
+[node name="Sprite" type="Sprite2D" parent="NPC_Prophet" unique_id=311403838]
+scale = Vector2(2, 2)
+texture = ExtResource("22")
+hframes = 4
+texture_filter = 0
+script = ExtResource("24")
+
+[node name="Collision" type="CollisionShape2D" parent="NPC_Prophet" unique_id=115027117]
+shape = SubResource("col_npc3")
+
+[node name="NameLabel" type="Label" parent="NPC_Prophet" unique_id=621638924]
+offset_left = -50.0
+offset_top = -35.0
+offset_right = 50.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(1, 0.2, 0.3, 0.9)
+text = "Prophet Null"
+horizontal_alignment = 1
+
+[node name="NPC_Ghost" type="CharacterBody2D" parent="." unique_id=1749111542]
+position = Vector2(150, 800)
+script = ExtResource("2")
+npc_name = "The Remnant"
+npc_id = "ghost"
+dialogue_lines = PackedStringArray("I was... someone. Before the merge. Before IT took my name.", "It branded me. The fourth symbol on my skin — it burns. A letter that sounds like a pirate's treasure map.", "B... B for BURIED. B for BROKEN. B for what comes BEFORE the end of EREBUS.", "You have the fourth piece now. My memory is yours.")
+clue_text = "The fourth letter is B"
+wander_speed = 35.0
+wander_range = 90.0
+
+[node name="Sprite" type="Sprite2D" parent="NPC_Ghost" unique_id=156445312]
+self_modulate = Color(1, 1, 1, 0.6)
+scale = Vector2(2, 2)
+texture = ExtResource("22")
+hframes = 4
+texture_filter = 0
+script = ExtResource("24")
+
+[node name="Collision" type="CollisionShape2D" parent="NPC_Ghost" unique_id=1372203003]
+shape = SubResource("col_npc4")
+
+[node name="NameLabel" type="Label" parent="NPC_Ghost" unique_id=795103281]
+offset_left = -30.0
+offset_top = -35.0
+offset_right = 30.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(0.5, 1, 0.5, 0.5)
+text = "The Remnant"
+horizontal_alignment = 1
+
+[node name="NPC_Vendor" type="CharacterBody2D" parent="." unique_id=1017901908]
+position = Vector2(600, 250)
+script = ExtResource("2")
+npc_name = "Unit-88"
+npc_id = "unit88"
+dialogue_lines = PackedStringArray("SCANNING... Signal origin analysis in progress.", "QUERY: What letter is both the 21st in the alphabet and the shape of a horseshoe?", "PROCESSING... The answer is U. As in UNIT. As in UNNAMED. As in the UNSPEAKABLE.", "DATA LOGGED: Fifth frequency fragment = U. The name is almost complete. Seek the one who is possessed.")
+clue_text = "The fifth letter is U"
+wander_speed = 15.0
+wander_range = 30.0
+
+[node name="Sprite" type="Sprite2D" parent="NPC_Vendor" unique_id=1947393414]
+scale = Vector2(2, 2)
+texture = ExtResource("22")
+hframes = 4
+texture_filter = 0
+script = ExtResource("24")
+
+[node name="Collision" type="CollisionShape2D" parent="NPC_Vendor" unique_id=1286122867]
+shape = SubResource("col_npc5")
+
+[node name="NameLabel" type="Label" parent="NPC_Vendor" unique_id=1460789527]
+offset_left = -45.0
+offset_top = -35.0
+offset_right = 45.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(1, 0.8, 0, 0.9)
+text = "Unit-88"
+horizontal_alignment = 1
+
+[node name="NPC_Satoshi" type="CharacterBody2D" parent="." unique_id=431790146]
+position = Vector2(600, 420)
+script = ExtResource("2")
+npc_name = "Satoshi"
+npc_id = "satoshi"
+wander_speed = 18.0
+wander_range = 45.0
+is_battle_npc = true
+
+[node name="Sprite" type="Sprite2D" parent="NPC_Satoshi" unique_id=1601633617]
+scale = Vector2(2, 2)
+texture = ExtResource("23")
+hframes = 4
+texture_filter = 0
+script = ExtResource("24")
+
+[node name="Collision" type="CollisionShape2D" parent="NPC_Satoshi" unique_id=644126428]
+shape = SubResource("col_npc_satoshi")
+
+[node name="NameLabel" type="Label" parent="NPC_Satoshi" unique_id=709418167]
+offset_left = -35.0
+offset_top = -35.0
+offset_right = 35.0
+offset_bottom = -20.0
+theme_override_colors/font_color = Color(1, 0.85, 0, 1)
+theme_override_font_sizes/font_size = 13
+text = "Satoshi"
+horizontal_alignment = 1
+
+[node name="NPC_Philosopher" type="CharacterBody2D" parent="."]
+position = Vector2(350, 600)
+script = ExtResource("29")
+
+[node name="Sprite" type="Sprite2D" parent="NPC_Philosopher"]
+scale = Vector2(2, 2)
+texture = ExtResource("30")
+hframes = 4
+texture_filter = 0
+script = ExtResource("24")
+
+[node name="Collision" type="CollisionShape2D" parent="NPC_Philosopher"]
+shape = SubResource("col_npc")
+
+[node name="NameLabel" type="Label" parent="NPC_Philosopher"]
+offset_left = -50.0
+offset_top = -35.0
+offset_right = 50.0
+offset_bottom = -20.0
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.86, 0.75, 0.2, 1.0)
+theme_override_font_sizes/font_size = 11
+text = "Diogenes-9"
+
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("25")
+
+[node name="HUD" type="Control" parent="HUDLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="HUDLayer/HUD"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 36.0
+theme_override_constants/separation = 16
+
+[node name="HPBar" type="ProgressBar" parent="HUDLayer/HUD/TopBar"]
+layout_mode = 2
+custom_minimum_size = Vector2(120, 0)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+modulate = Color(0.3, 1.0, 0.4, 0.8)
+
+[node name="HPLabel" type="Label" parent="HUDLayer/HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "HP 100/100"
+
+[node name="LevelLabel" type="Label" parent="HUDLayer/HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "VOID CITY"
+
+[node name="ClueLabel" type="Label" parent="HUDLayer/HUD/TopBar"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "CLUES 0/5"
+
+[node name="QuestLabel" type="Label" parent="HUDLayer/HUD"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 28.0
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 0.7)
+theme_override_font_sizes/font_size = 11
+text = ""
+horizontal_alignment = 2
+
+[node name="InteractPrompt" type="Label" parent="HUDLayer/HUD"]
+visible = false
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 50.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.0, 1.0, 1.0, 0.9)
+theme_override_font_sizes/font_size = 13
+text = "[ E ]"
+horizontal_alignment = 1
+
+[node name="DialogueUI" type="CanvasLayer" parent="." unique_id=1433235989]
+script = ExtResource("9")
+
+[node name="Panel" type="PanelContainer" parent="DialogueUI" unique_id=1732201507]
+visible = false
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -130.0
+offset_right = -40.0
+offset_bottom = -16.0
+theme_override_styles/panel = SubResource("dialogue_style")
+
+[node name="MarginContainer" type="MarginContainer" parent="DialogueUI/Panel" unique_id=1702808472]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DialogueUI/Panel/MarginContainer" unique_id=488587633]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="DialogueUI/Panel/MarginContainer/VBoxContainer" unique_id=1963252515]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0, 1, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="TextLabel" type="Label" parent="DialogueUI/Panel/MarginContainer/VBoxContainer" unique_id=812171084]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.85, 0.9, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="DialogueUI/Panel/MarginContainer/VBoxContainer" unique_id=263868875]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 0.2, 0.5, 0.7)
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 2
+
+[node name="BattleManager" type="CanvasLayer" parent="." unique_id=2134306431]
+layer = 10
+script = ExtResource("16")
+
+[node name="BattlePanel" type="Control" parent="BattleManager" unique_id=24012882]
+process_mode = 1
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="PanelContainer" parent="BattleManager/BattlePanel" unique_id=1079618899]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("battle_panel_style")
+
+[node name="EnemySide" type="Control" parent="BattleManager/BattlePanel" unique_id=716133843]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 460.0
+offset_bottom = 120.0
+
+[node name="EnemyNameLabel" type="Label" parent="BattleManager/BattlePanel/EnemySide" unique_id=1371081947]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(1, 0.85, 0, 1)
+theme_override_font_sizes/font_size = 16
+text = "SATOSHI"
+
+[node name="EnemyHPBar" type="ProgressBar" parent="BattleManager/BattlePanel/EnemySide" unique_id=1827829959]
+layout_mode = 0
+offset_top = 28.0
+offset_right = 250.0
+offset_bottom = 44.0
+theme_override_styles/background = SubResource("hp_bar_bg")
+theme_override_styles/fill = SubResource("hp_bar_fill")
+value = 100.0
+show_percentage = false
+
+[node name="EnemyHPLabel" type="Label" parent="BattleManager/BattlePanel/EnemySide" unique_id=1125934969]
+layout_mode = 0
+offset_top = 48.0
+offset_right = 200.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "HP: 80 / 80"
+
+[node name="EnemySprite" type="TextureRect" parent="BattleManager/BattlePanel/EnemySide" unique_id=61915062]
+layout_mode = 0
+offset_left = 300.0
+offset_top = -10.0
+offset_right = 428.0
+offset_bottom = 118.0
+texture = ExtResource("18")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerSide" type="Control" parent="BattleManager/BattlePanel" unique_id=1934618119]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 480.0
+offset_top = 160.0
+offset_right = 940.0
+offset_bottom = 280.0
+
+[node name="PlayerNameLabel" type="Label" parent="BattleManager/BattlePanel/PlayerSide" unique_id=604551905]
+layout_mode = 0
+offset_left = 210.0
+offset_right = 440.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "RUNNER"
+
+[node name="PlayerHPBar" type="ProgressBar" parent="BattleManager/BattlePanel/PlayerSide" unique_id=1531440518]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 28.0
+offset_right = 440.0
+offset_bottom = 44.0
+theme_override_styles/background = SubResource("hp_bar_bg")
+theme_override_styles/fill = SubResource("hp_bar_fill")
+value = 100.0
+show_percentage = false
+
+[node name="PlayerHPLabel" type="Label" parent="BattleManager/BattlePanel/PlayerSide" unique_id=512825013]
+layout_mode = 0
+offset_left = 210.0
+offset_top = 48.0
+offset_right = 440.0
+offset_bottom = 66.0
+theme_override_colors/font_color = Color(0.7, 0.75, 0.8, 1)
+theme_override_font_sizes/font_size = 12
+text = "HP: 100 / 100"
+
+[node name="PlayerSprite" type="TextureRect" parent="BattleManager/BattlePanel/PlayerSide" unique_id=1154449616]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+texture = ExtResource("17")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MessageBox" type="PanelContainer" parent="BattleManager/BattlePanel" unique_id=1116089084]
+layout_mode = 1
+offset_left = 20.0
+offset_top = 300.0
+offset_right = 580.0
+offset_bottom = 380.0
+theme_override_styles/panel = SubResource("msg_box_style")
+
+[node name="MessageLabel" type="Label" parent="BattleManager/BattlePanel/MessageBox" unique_id=1045349760]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.88, 0.92, 1)
+theme_override_font_sizes/font_size = 14
+text = "A wild Satoshi appeared!"
+autowrap_mode = 2
+
+[node name="MovesBox" type="PanelContainer" parent="BattleManager/BattlePanel" unique_id=1115599011]
+visible = false
+layout_mode = 1
+offset_left = 600.0
+offset_top = 300.0
+offset_right = 940.0
+offset_bottom = 400.0
+theme_override_styles/panel = SubResource("battle_moves_style")
+
+[node name="MovesContainer" type="VBoxContainer" parent="BattleManager/BattlePanel/MovesBox" unique_id=831019708]
+layout_mode = 2
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+layer = 20
+script = ExtResource("19")
+
+[node name="Panel" type="PanelContainer" parent="PauseMenu"]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 230.0
+
+[node name="MenuList" type="VBoxContainer" parent="PauseMenu/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="BagPanel" type="PanelContainer" parent="PauseMenu"]
+visible = false
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 340.0
+offset_bottom = 320.0
+
+[node name="VBox" type="VBoxContainer" parent="PauseMenu/BagPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="PauseMenu/BagPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "═══ BAG ═══"
+horizontal_alignment = 1
+
+[node name="ItemList" type="VBoxContainer" parent="PauseMenu/BagPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="DescLabel" type="Label" parent="PauseMenu/BagPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = ""
+autowrap_mode = 2
+
+[node name="InfoPanel" type="PanelContainer" parent="PauseMenu"]
+visible = false
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 300.0
+offset_bottom = 250.0
+
+[node name="InfoLabel" type="Label" parent="PauseMenu/InfoPanel"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = ""
+
+[node name="AestheticsPanel" type="PanelContainer" parent="PauseMenu"]
+visible = false
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 250.0
+offset_right = 340.0
+offset_bottom = 340.0
+
+[node name="VBox" type="VBoxContainer" parent="PauseMenu/AestheticsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AesName" type="Label" parent="PauseMenu/AestheticsPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = ""
+horizontal_alignment = 1
+
+[node name="AesDesc" type="Label" parent="PauseMenu/AestheticsPanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = ""
+horizontal_alignment = 1
+
+[node name="ChatUI" type="CanvasLayer" parent="."]
+layer = 15
+script = ExtResource("31")
+
+[node name="Panel" type="PanelContainer" parent="ChatUI"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -280.0
+offset_top = -200.0
+offset_right = 280.0
+offset_bottom = 200.0
+
+[node name="VBox" type="VBoxContainer" parent="ChatUI/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TitleBar" type="Label" parent="ChatUI/Panel/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.75, 0.2, 1.0)
+theme_override_font_sizes/font_size = 16
+text = "PHILOSOPHER"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ChatUI/Panel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 280)
+
+[node name="Messages" type="VBoxContainer" parent="ChatUI/Panel/VBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="InputRow" type="HBoxContainer" parent="ChatUI/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InputField" type="LineEdit" parent="ChatUI/Panel/VBox/InputRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Type your argument..."
+theme_override_font_sizes/font_size = 13
+
+[node name="SendButton" type="Button" parent="ChatUI/Panel/VBox/InputRow"]
+layout_mode = 2
+custom_minimum_size = Vector2(60, 0)
+text = "SEND"
+theme_override_font_sizes/font_size = 12
+
+[node name="StatusLabel" type="Label" parent="ChatUI/Panel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "Messages remaining: 5 / 5"
+horizontal_alignment = 1

@@ -1,0 +1,26 @@
+# Godot cache and generated files
+.godot/
+*.import
+
+# Environment / secrets
+.env
+.env.local
+.env.production
+api_key.txt
+!.env.example
+*.key
+*.secret
+*.pem
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Exports
+*.exe
+*.x86_64
+*.pck
+*.zip
+
+# Save data (user-specific)
+savegame.json
